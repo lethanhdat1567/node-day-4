@@ -1,0 +1,20 @@
+function responseFormat(_, res, next) {
+    res.success = (data, status = 200) => {
+        return res.status(status).json({
+            status: "success",
+            data,
+        });
+    };
+
+    res.error = (status, message, error = null) => {
+        return res.status(status).json({
+            status: "error",
+            error,
+            message,
+        });
+    };
+
+    next();
+}
+
+export default responseFormat;
